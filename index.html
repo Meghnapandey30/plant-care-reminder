@@ -1,77 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plant Care Reminder</title>
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183f2b"><title>PlantCare — Your little green space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <h1>🌿 Plant Care</h1>
-        <p>Your little green companions deserve love!</p>
-    </header>
-
-    <nav>
-        <button onclick="showSection('dashboard')">Dashboard</button>
-        <button onclick="showSection('plants')">My Plants</button>
-        <button onclick="showSection('reminders')">Reminders</button>
-    </nav>
-
-    <main>
-
-        <section id="dashboard" class="section">
-            <h2>Welcome to Your Plant Garden 🌱</h2>
-
-            <div class="stats">
-                <div class="card">
-                    <h3>Total Plants</h3>
-                    <p id="totalPlants">0</p>
-                </div>
-
-                <div class="card">
-                    <h3>Today's Tasks</h3>
-                    <p id="totalTasks">0</p>
-                </div>
-            </div>
-
-            <h2>My Green Friends</h2>
-            <div id="plantList" class="plant-list"></div>
-        </section>
-
-        <section id="plants" class="section hidden">
-            <h2>Add a New Plant 🌿</h2>
-
-            <form id="plantForm">
-                <input type="text" id="plantName"
-                    placeholder="Enter plant name" required>
-
-                <input type="text" id="plantType"
-                    placeholder="Enter plant type" required>
-
-                <label>Next watering date:</label>
-                <input type="date" id="waterDate" required>
-
-                <button type="submit">Add Plant</button>
-            </form>
-        </section>
-
-        <section id="reminders" class="section hidden">
-            <h2>Plant Care Reminders 💧</h2>
-            <div id="reminderList"></div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Made with 💚 for a greener world.</p>
-    </footer>
-
-    <script src="script.js"></script>
-
-</body>
-</html>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">✿</span><span>plant<span class="brand-light">care</span></span></a>
+  <div class="sidebar-label">WORKSPACE</div>
+  <nav class="side-nav" aria-label="Main navigation">
+    <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Overview</button>
+    <button class="nav-link" data-view="plants"><span class="nav-icon">♧</span> My plants</button>
+    <button class="nav-link" data-view="reminders"><span class="nav-icon">◷</span> Care schedule <span class="nav-count" id="navDueCount">0</span></button>
+  </nav>
+  <div class="sidebar-tip"><div class="tip-icon">☀</div><p class="tip-title">A little care goes a long way.</p><p class="tip-copy">Small, consistent routines help your plants thrive.</p></div>
+  <div class="sidebar-bottom"><span class="online-dot"></span>Your garden is saved on this device</div>
+</aside>
+<main class="main-area">
+<header class="topbar"><div><p class="eyebrow" id="todayLabel">YOUR GREEN SPACE</p><h1 id="pageTitle">Good day, plant lover <span>🌿</span></h1></div><button class="primary-button top-add" id="topAddButton">＋ Add a plant</button></header>
+<section class="view active-view" id="dashboardView">
+  <div class="hero-banner"><div class="hero-copy"><span class="hero-kicker">GROW AT YOUR OWN PACE</span><h2>Make room for<br>something <em>green.</em></h2><p>Keep your plants happy with simple routines and thoughtful care.</p><button class="hero-button" id="heroAddButton">Add your first plant <span>→</span></button></div><div class="hero-photo" role="img" aria-label="Sunlit indoor plants"></div><div class="hero-leaf">✦</div></div>
+  <div class="section-heading stats-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Your garden today</h2></div><span class="date-chip" id="dateChip"></span></div>
+  <div class="stats-grid">
+    <article class="stat-card"><div class="stat-top"><span>Total plants</span><span class="stat-icon">♧</span></div><strong id="totalPlants">0</strong><small>Growing in your space</small></article>
+    <article class="stat-card stat-today"><div class="stat-top"><span>Due today</span><span class="stat-icon">💧</span></div><strong id="todayTasks">0</strong><small>Plants needing a little care</small></article>
+    <article class="stat-card stat-upcoming"><div class="stat-top"><span>Coming up</span><span class="stat-icon">☀</span></div><strong id="upcomingTasks">0</strong><small>Due in the next 7 days</small></article>
+    <article class="stat-card stat-overdue"><div class="stat-top"><span>Overdue</span><span class="stat-icon">♡</span></div><strong id="overdueTasks">0</strong><small>Ready for some attention</small></article>
+  </div>
+  <div class="section-heading plant-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>My green friends</h2></div><button class="text-button" data-go="plants">View all plants <span>→</span></button></div>
+  <div class="plant-grid" id="dashboardPlantGrid"></div>
+  <div class="bottom-note"><span class="note-sparkle">✳</span><div><strong>Plant note</strong><p>Check the soil before watering. Different plants have different needs, and a quick touch can help you avoid overwatering.</p></div></div>
+</section>
+<section class="view" id="plantsView">
+  <div class="page-intro"><p class="eyebrow">THE LITTLE THINGS YOU GROW</p><h2>My plants</h2><p>Keep your collection organised and every plant's care details close at hand.</p></div>
+  <div class="toolbar"><label class="search-box"><span>⌕</span><input id="plantSearch" type="search" placeholder="Search your plants..." aria-label="Search plants"></label><button class="primary-button" id="plantsAddButton">＋ Add a plant</button></div>
+  <div class="plant-grid" id="allPlantGrid"></div>
+</section>
+<section class="view" id="remindersView">
+  <div class="page-intro"><p class="eyebrow">A GENTLE NUDGE</p><h2>Care schedule</h2><p>See what needs attention today and what is coming up next.</p></div>
+  <div class="reminder-summary" id="reminderSummary"></div><div class="reminder-list" id="reminderList"></div>
+</section>
+</main></div>
+<dialog class="plant-dialog" id="plantDialog">
+<form id="plantForm" method="dialog">
+  <div class="dialog-heading"><div><p class="eyebrow">ADD TO YOUR GARDEN</p><h2>Meet your new plant</h2></div><button class="close-button" type="button" id="closeDialog" aria-label="Close">×</button></div>
+  <div class="form-grid">
+    <label class="form-field full-field">Plant name<input id="plantName" type="text" maxlength="40" placeholder="e.g. Olive" required></label>
+    <label class="form-field">Plant type<select id="plantType"><option>Indoor foliage</option><option>Succulent</option><option>Flowering plant</option><option>Herb</option><option>Outdoor plant</option></select></label>
+    <label class="form-field">Water every<select id="waterInterval"><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5" selected>5 days</option><option value="7">7 days</option><option value="10">10 days</option><option value="14">14 days</option><option value="21">21 days</option></select></label>
+    <label class="form-field">Next watering date<input id="waterDate" type="date" required></label>
+    <label class="form-field">Sunlight<select id="sunlight"><option>Bright indirect</option><option>Direct sunlight</option><option>Low light</option><option>Partial sunlight</option></select></label>
+    <label class="form-field full-field">Care note <span class="optional">(optional)</span><textarea id="plantNotes" rows="2" maxlength="140" placeholder="Anything special to remember?"></textarea></label>
+  </div>
+  <p class="form-error" id="formError" role="alert"></p><div class="dialog-actions"><button class="secondary-button" type="button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save plant</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body></html>
